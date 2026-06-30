@@ -1,0 +1,5 @@
+# Verticals are separate modules on a shared core, not a type enum
+
+The four functional areas (Public Services, Multifamily, Single Family, Loans) could have been modeled as a single `type` field on one unified Program/Report model, as fully independent applications, or as a pure permission tag with no structural difference underneath. We chose to build each Vertical as a loosely-coupled module with its own Program and Report shapes, sharing a common core (Agency, User, auth, report approval workflow, structured list editor UI).
+
+A type-enum approach would couple all four Verticals together, making it hard to give Loans different fields/workflow from Public Services without conditional logic spreading through the shared model. Fully independent applications would duplicate the core (auth, agencies, users, approval workflow) four times. The shared-core-plus-modules shape matches the stated requirement to keep developing the system incrementally — new Verticals should be addable later without touching the other three.

@@ -1,0 +1,3 @@
+# Recipients are first-class shared entities, not inline form data
+
+Programs in different Verticals need to reference the same real-world beneficiary/property — a Public Services Program declaring money given to a Single Family recipient requires a stable, addressable Recipient identity that both Verticals can point to. Storing recipient information only as fields inside a report or allocation form would make cross-vertical linking impossible without duplicating data with no way to reconcile it. Recipients therefore have their own records, their own IDs, and are stored centrally rather than inside any one Vertical's data model.
